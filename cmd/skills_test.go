@@ -141,8 +141,8 @@ func TestSkillsInstallCodexUser(t *testing.T) {
 }
 
 // TestSkillsInstallRawShipAgents covers the agents that consume the raw
-// SKILL.md verbatim and have both a project and a user-level dir (gemini,
-// opencode, cline). claude-code and codex are covered by their own tests above;
+// SKILL.md verbatim and have both a project and a user-level dir.
+// claude-code and codex are covered by their own tests above;
 // windsurf is project-only and covered separately below.
 func TestSkillsInstallRawShipAgents(t *testing.T) {
 	cases := []struct {
@@ -154,6 +154,7 @@ func TestSkillsInstallRawShipAgents(t *testing.T) {
 		{"opencode", []string{".opencode", "skills"}, []string{".config", "opencode", "skills"}},
 		{"cline", []string{".cline", "skills"}, []string{".cline", "skills"}},
 		{"antigravity", []string{".antigravity", "skills"}, []string{".gemini", "config", "plugins", "custom-skills", "skills"}},
+		{"rovodev", []string{".rovodev", "skills"}, []string{".rovodev", "skills"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.agent+"-project", func(t *testing.T) {
@@ -252,6 +253,7 @@ func TestSkillsInstallAll(t *testing.T) {
 	mustExist(t, filepath.Join(dir, ".cline", "skills", "lathe", "SKILL.md"))
 	mustExist(t, filepath.Join(dir, ".windsurf", "skills", "lathe", "SKILL.md"))
 	mustExist(t, filepath.Join(dir, ".antigravity", "skills", "lathe", "SKILL.md"))
+	mustExist(t, filepath.Join(dir, ".rovodev", "skills", "lathe", "SKILL.md"))
 }
 
 // TestSkillsInstallAllUser exercises the one non-trivial interaction the
@@ -277,6 +279,7 @@ func TestSkillsInstallAllUser(t *testing.T) {
 	mustExist(t, filepath.Join(home, ".config", "opencode", "skills", "lathe", "SKILL.md"))
 	mustExist(t, filepath.Join(home, ".cline", "skills", "lathe", "SKILL.md"))
 	mustExist(t, filepath.Join(home, ".gemini", "config", "plugins", "custom-skills", "skills", "lathe", "SKILL.md"))
+	mustExist(t, filepath.Join(home, ".rovodev", "skills", "lathe", "SKILL.md"))
 	// Project-only / no-user-dir targets fall back to the project even under --user.
 	mustExist(t, filepath.Join(proj, ".windsurf", "skills", "lathe", "SKILL.md"))
 	mustExist(t, filepath.Join(proj, ".cursor", "commands", "lathe.md"))

@@ -197,10 +197,12 @@ go install github.com/devenjarvis/lathe@latest                                  
 ```bash
 lathe skills install                      # ./.claude/skills (this project)
 lathe skills install --user               # ~/.claude/skills (all projects)
-lathe skills install --agent cursor       # also: codex, gemini, opencode, cline, windsurf, antigravity, all
+lathe skills install --agent cursor       # also: codex, gemini, opencode, cline, windsurf, antigravity, rovodev, all
 ```
 
 Run `/lathe-work` once in that agent while the app or `lathe serve` is running, and the app's buttons drive work in that session instead of the hosted agent. With neither a hosted agent nor `/lathe-work`, each button gives you the `/lathe-*` command to paste.
+
+For [Rovo Dev CLI](https://support.atlassian.com/rovo/docs/extend-rovo-dev-cli-with-agent-skills/), `lathe skills install --agent rovodev` writes to `.rovodev/skills/` in the current project. Add `--user` to install in `~/.rovodev/skills/` instead.
 
 **Other commands you might want:**
 
