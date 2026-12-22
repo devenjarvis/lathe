@@ -4,7 +4,7 @@ Orientation for AI coding agents working in this repo.
 
 ## What this is
 
-Lathe is a Go CLI plus a set of coding-agent skills (the `SKILL.md` format is now a cross-tool standard — Claude Code, Cursor, Codex, Gemini CLI, opencode, Cline, Windsurf) that together generate, store, serve, verify, and extend hands-on technical tutorials. See `README.md` for user-facing docs.
+Lathe is a Go CLI plus a set of coding-agent skills (the `SKILL.md` format is now a cross-tool standard — Claude Code, Cursor, Codex, Gemini CLI, opencode, Cline, Windsurf, Antigravity, Rovo Dev CLI) that together generate, store, serve, verify, and extend hands-on technical tutorials. See `README.md` for user-facing docs.
 
 The boundary is strict: **skills generate content; the CLI owns durable state.** All model work — generating, verifying, extending, answering reader questions, and authoring voices — runs in the user's **interactive** coding-agent session via user-invoked skills (`/lathe`, `/lathe-verify`, `/lathe-extend`, `/lathe-ask`, `/lathe-check`, `/lathe-tag`, `/lathe-shelf`, `/lathe-voice`, `/lathe-work`). **The binary hosts the user's own agent; it never calls a model API itself.** It runs no `claude -p`/headless run and contains no model client. The one agent subprocess it may start is the user's own ACP agent — the one named with `lathe serve --agent <cmd>` or picked from the built-in registry in the reader's agent panel — which it runs to serve Ask, Verify, Extend, Check my work, New tutorial and New voice (see "Hosted agent" below); that agent does the model work under the user's own login. Don't move generation logic into Go, and don't have skills write to `~/.lathe/` directly — they call `lathe` commands (`lathe store`, `lathe verify-result`, `lathe extend-start`/`extend-commit`, `lathe check-result`, `lathe voice add`, `lathe shelf set`/`propose`/`propose-split`) instead. The skill→CLI **read** paths are `lathe voice show` (the active voice spec) and `lathe shelf list --json` (the shelves to pick from) — still consistent with the boundary: the CLI stays the sole owner of the voice files and config; the skill only asks for text.
 
@@ -31,7 +31,7 @@ cmd/
   rm.go                           lathe rm <slug> [--now] — moves to the Trash (store.MoveToTrash), or deletes for good with --now (store.DeleteNow, -f skips its prompt); purges expired Trash entries first
   mcp.go                          lathe mcp [--slug [--new] | --voice-draft <name> | --propose sort|split [--shelf <id>]] — serves the write commands as MCP tools over stdio (--new: a hosted new-tutorial session, lathe_store only into the reserved slug; --voice-draft: a hosted New voice session, voice tools only, scoped to the reserved name; --propose: a hosted shelf-suggestion session, offering only lathe_shelf_list + the proposal tool)
   version.go                      lathe version — prints buildinfo.String() (alias for --version)
-  skills.go                       lathe skills install/list — write embedded skills to Claude Code / Cursor / Codex / Gemini / opencode / Cline / Windsurf / Antigravity
+  skills.go                       lathe skills install/list — write embedded skills to Claude Code / Cursor / Codex / Gemini / opencode / Cline / Windsurf / Antigravity / Rovo Dev CLI
   voice.go                        lathe voice list/show/set-default/add/rm — manage writing voices (parent + subcommands, one file)
   jig.go                          lathe jig list/show/check — the jig catalog skills read, and the pre-store jig checker
 internal/

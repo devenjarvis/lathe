@@ -1,8 +1,7 @@
 // Package skills bundles the Lathe skills into the binary so
 // `lathe skills install` can write them out with no repo clone. The SKILL.md
 // format is a cross-tool standard, so the same embedded bytes ship to every
-// supported agent (Claude Code, Codex, Gemini CLI, opencode, Cline, Windsurf);
-// only Cursor needs a translation (see cursor.go).
+// supported agent except Cursor, which needs a translation (see cursor.go).
 //
 // The embedded copies under data/ are generated from the human-edited source at
 // .claude/skills by `mage skills`; a `mage skillsCheck` parity gate (wired into
